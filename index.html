@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeonPC — сборка игровых и рабочих ПК в Москве, Липецке и Самаре</title>
+<meta name="description" content="Сборка современных персональных компьютеров под ключ в Москве, Липецке и Самаре: подбор комплектующих, сборка, настройка и тестирование.">
+<style>
+  :root{
+    --bg:#0b0b12;
+    --bg2:#12121d;
+    --panel:#171726;
+    --line:#2a2a3d;
+    --text:#e9e9f2;
+    --muted:#a3a3bd;
+    --neon:#a855f7;
+    --neon2:#7c3aed;
+    --neon3:#c084fc;
+    --ok:#34d399;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"PT Sans",Arial,sans-serif;
+    font-size:17px;
+    line-height:1.6;
+  }
+  a{color:var(--neon3);text-decoration:none}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:2px solid var(--neon);outline-offset:2px;border-radius:4px}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:10;
+    background:rgba(11,11,18,.92);
+    border-bottom:1px solid var(--line);
+    backdrop-filter:blur(6px);
+  }
+  .nav{display:flex;align-items:center;gap:28px;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:.5px}
+  .logo svg{flex:none}
+  .logo span{color:var(--neon3)}
+  .nav nav{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+  .nav nav a{color:var(--muted);font-size:15px;transition:color .2s}
+  .nav nav a:hover{color:var(--text);text-decoration:none}
+
+  /* ---------- hero ---------- */
+  .hero{padding:72px 0 64px;position:relative;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(600px 300px at 15% 20%,rgba(168,85,247,.18),transparent 70%),
+      radial-gradient(500px 260px at 85% 70%,rgba(124,58,237,.14),transparent 70%);
+    pointer-events:none;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;position:relative}
+  .hero h1{font-size:44px;line-height:1.15;margin-bottom:18px}
+  .hero h1 em{font-style:normal;color:#fff;text-shadow:0 0 14px rgba(168,85,247,.95),0 0 40px rgba(168,85,247,.55)}
+  .hero p{color:var(--muted);font-size:19px;max-width:52ch;margin-bottom:28px}
+  .btn{
+    display:inline-block;background:var(--neon2);color:#fff;border:none;cursor:pointer;
+    padding:14px 30px;border-radius:10px;font-size:17px;font-family:inherit;font-weight:700;
+    transition:transform .15s,box-shadow .2s,background .2s;
+  }
+  .btn:hover{background:var(--neon);transform:translateY(-2px);box-shadow:0 0 24px rgba(168,85,247,.5)}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+  .btn.ghost:hover{background:var(--panel);box-shadow:none}
+  .hero-art{width:100%;height:auto;display:block}
+  .hero-cities{margin-top:26px;color:var(--muted);font-size:15px}
+  .hero-cities b{color:var(--text);font-weight:700}
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  .sec-head{margin-bottom:36px}
+  .sec-head h2{font-size:32px;margin-bottom:10px}
+  .sec-head p{color:var(--muted);max-width:70ch}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;transition:border-color .25s,transform .25s}
+  .step:hover{border-color:var(--neon2);transform:translateY(-4px)}
+  .step svg{margin-bottom:14px;display:block}
+  .step h3{font-size:19px;margin-bottom:8px}
+  .step p{color:var(--muted);font-size:15px}
+
+  /* configurator */
+  .conf{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:start}
+  .conf-list{display:grid;gap:18px}
+  .cat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .cat h3{font-size:16px;letter-spacing:.4px;text-transform:uppercase;color:var(--neon3);margin-bottom:12px}
+  .opts{display:grid;gap:8px}
+  .opt{display:flex;align-items:center;gap:12px;cursor:pointer;padding:9px 12px;border-radius:10px;border:1px solid transparent;transition:background .2s,border-color .2s}
+  .opt:hover{background:#1d1d30}
+  .opt input{accent-color:var(--neon);width:17px;height:17px;flex:none}
+  .opt .name{flex:1}
+  .opt .spec{color:var(--muted);font-size:13px;display:block}
+  .opt .price{font-weight:700;white-space:nowrap}
+  .conf-total{
+    position:sticky;top:88px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;
+  }
+  .conf-total h3{font-size:18px;margin-bottom:14px}
+  .sum-line{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}
+  .sum-line span:first-child{color:var(--muted)}
+  .sum-total{display:flex;justify-content:space-between;align-items:baseline;padding-top:16px;margin-top:6px}
+  .sum-total b{font-size:30px;color:var(--text);text-shadow:0 0 18px rgba(168,85,247,.6)}
+  .note{color:var(--muted);font-size:13px;margin-top:14px}
+  .conf-total .btn{width:100%;margin-top:18px;text-align:center}
+
+  /* cities */
+  .cities{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .city{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px;transition:border-color .25s,transform .25s}
+  .city:hover{border-color:var(--neon2);transform:translateY(-4px)}
+  .city h3{font-size:21px;margin-bottom:8px}
+  .city svg{margin-bottom:14px;display:block}
+  .city p{color:var(--muted);font-size:15px}
+
+  /* form */
+  .form-block{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:36px;max-width:640px;margin:0 auto}
+  .form-block h3{font-size:24px;margin-bottom:8px}
+  .form-block>p{color:var(--muted);margin-bottom:22px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+  .field input,.field select,.field textarea{
+    width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:10px;
+    color:var(--text);font-family:inherit;font-size:16px;padding:12px 14px;transition:border-color .2s;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--neon)}
+  .form-ok{
+    display:none;margin-top:18px;padding:14px 16px;border:1px solid var(--ok);
+    border-radius:10px;color:var(--ok);background:rgba(52,211,153,.08);font-size:15px;
+  }
+  .form-ok.show{display:block}
+
+  footer{padding:40px 0 48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+  footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
+  footer a{color:var(--neon3)}
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.vis{opacity:1;transform:none}
+
+  @media (max-width:860px){
+    .hero-grid,.conf{grid-template-columns:1fr}
+    .hero h1{font-size:33px}
+    .steps,.cities{grid-template-columns:1fr}
+    .conf-total{position:static}
+    .nav nav{display:none}
+    .hero{padding:48px 0 48px}
+    section{padding:48px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .btn,.step,.city{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+        <rect x="3" y="3" width="24" height="24" rx="5" stroke="#a855f7" stroke-width="2"/>
+        <rect x="9" y="9" width="12" height="12" rx="2" fill="#a855f7"/>
+      </svg>
+      NV<span>CO</span>
+    </div>
+    <nav aria-label="Разделы сайта">
+      <a href="#konfigurator">Конфигуратор</a>
+      <a href="#etapy">Этапы работы</a>
+      <a href="#goroda">Города</a>
+      <a href="#zayavka">Заявка</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Сборка ПК, который <em>не стыдно показать</em></h1>
+      <p>Подбираем комплектующие под ваши задачи и бюджет, собираем, настраиваем и тестируем систему под нагрузкой. Работаем по Москве, Липецку и Самаре.</p>
+      <a class="btn" href="#konfigurator">Собрать конфигурацию</a>
+      <p class="hero-cities"><b>География работы:</b> Москва · Липецк · Самара</p>
+    </div>
+    <svg class="hero-art" viewBox="0 0 420 380" fill="none" aria-label="Игровой компьютер с RGB-подсветкой" role="img">
+      <defs>
+        <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#c084fc"/><stop offset="1" stop-color="#7c3aed"/>
+        </linearGradient>
+        <filter id="f1" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="6" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <rect x="10" y="40" width="250" height="300" rx="14" fill="#171726" stroke="#2a2a3d" stroke-width="2"/>
+      <rect x="34" y="70" width="150" height="230" rx="8" fill="#0e0e18" stroke="#2a2a3d" stroke-width="2"/>
+      <rect x="52" y="92" width="60" height="60" rx="6" fill="url(#glow)" filter="url(#f1)" opacity=".9"/>
+      <rect x="52" y="164" width="60" height="60" rx="6" fill="#1d1d30" stroke="#a855f7" stroke-width="2"/>
+      <rect x="52" y="236" width="60" height="40" rx="6" fill="#1d1d30" stroke="#7c3aed" stroke-width="2"/>
+      <g filter="url(#f1)">
+        <line x1="128" y1="92" x2="128" y2="300" stroke="#c084fc" stroke-width="3" stroke-dasharray="2 8"/>
+      </g>
+      <circle cx="196" cy="120" r="30" fill="#0e0e18" stroke="#a855f7" stroke-width="3"/>
+      <circle cx="196" cy="120" r="10" fill="url(#glow)"/>
+      <circle cx="196" cy="200" r="30" fill="#0e0e18" stroke="#7c3aed" stroke-width="3"/>
+      <circle cx="196" cy="200" r="10" fill="url(#glow)"/>
+      <rect x="300" y="130" width="104" height="66" rx="8" fill="#171726" stroke="#a855f7" stroke-width="2"/>
+      <rect x="314" y="146" width="76" height="34" rx="4" fill="#0e0e18"/>
+      <rect x="320" y="152" width="64" height="4" rx="2" fill="#c084fc"/>
+      <rect x="320" y="162" width="40" height="4" rx="2" fill="#7c3aed"/>
+      <text x="352" y="230" fill="#a3a3bd" font-size="13" text-anchor="middle" font-family="PT Sans, Arial, sans-serif">монитор</text>
+      <rect x="292" y="250" width="46" height="120" rx="8" fill="#171726" stroke="#2a2a3d" stroke-width="2"/>
+      <rect x="304" y="262" width="22" height="22" rx="4" fill="url(#glow)" filter="url(#f1)"/>
+      <text x="315" y="308" fill="#a3a3bd" font-size="12" text-anchor="middle" font-family="PT Sans, Arial, sans-serif">память</text>
+    </svg>
+  </div>
+</div>
+
+<section id="etapy">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Как проходит сборка</h2>
+      <p>Каждый компьютер собирается вручную, с проверкой совместимости и стресс-тестами перед сдачей.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <circle cx="20" cy="20" r="16" stroke="#a855f7" stroke-width="2.5"/>
+          <path d="M13 20l5 5 9-10" stroke="#c084fc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3>1. Обсуждаем задачи</h3>
+        <p>Игры, работа, монтаж видео или учёба — определяем цели и реальный бюджет, чтобы не переплачивать за лишнее.</p>
+      </div>
+      <div class="step reveal">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="7" y="7" width="26" height="26" rx="6" stroke="#a855f7" stroke-width="2.5"/>
+          <circle cx="20" cy="20" r="6" stroke="#c084fc" stroke-width="2.5"/>
+          <path d="M20 4v6M20 30v6M4 20h6M30 20h6" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <h3>2. Подбираем комплектующие</h3>
+        <p>Проверяем совместимость сокета, памяти и блока питания, закладываем запас мощности и места под апгрейд.</p>
+      </div>
+      <div class="step reveal">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M20 6l14 7v14l-14 7-14-7V13l14-7z" stroke="#a855f7" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M6 13l14 7 14-7M20 20v14" stroke="#c084fc" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+        <h3>3. Собираем систему</h3>
+        <p>Аккуратная укладка кабелей, правильный поток воздуха, термопаста и проверка всех разъёмов питания.</p>
+      </div>
+      <div class="step reveal">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M4 24l8-10 6 7 6-12 12 15" stroke="#a855f7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M4 33h32" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <h3>4. Тестируем под нагрузкой</h3>
+        <p>Стресс-тесты процессора и видеокарты, контроль температур и частот — система сдаётся только в стабильном состоянии.</p>
+      </div>
+      <div class="step reveal">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="5" y="9" width="30" height="20" rx="4" stroke="#a855f7" stroke-width="2.5"/>
+          <path d="M13 15l-4 4 4 4M27 15l4 4-4 4M23 13l-6 12" stroke="#c084fc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3>5. Настраиваем Windows</h3>
+        <p>Установка системы и драйверов, отключение лишних программ, базовая оптимизация под ваши задачи.</p>
+      </div>
+      <div class="step reveal">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M20 34s-12-7.5-12-17A7 7 0 0120 12a7 7 0 0112 5c0 9.5-12 17-12 17z" stroke="#a855f7" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+        <h3>6. Поддерживаем после</h3>
+        <p>Отвечаем на вопросы по работе системы, помогаем с апгрейдом, когда захотите ускорить машину.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="konfigurator">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Конфигуратор: соберите сборку онлайн</h2>
+      <p>Выберите комплектующие — итоговая стоимость пересчитается автоматически. Цены ориентировочные и уточняются при заказе.</p>
+    </div>
+    <div class="conf">
+      <div class="conf-list">
+        <div class="cat reveal">
+          <h3>Процессор</h3>
+          <div class="opts" data-cat="cpu">
+            <label class="opt"><input type="radio" name="cpu" value="15000" data-name="Ryzen 5 5600" checked>
+              <span class="name">Ryzen 5 5600<span class="spec">6 ядер / 12 потоков, до 4.4 ГГц — уверенная база для игр</span></span>
+              <span class="price">15 000 ₽</span></label>
+            <label class="opt"><input type="radio" name="cpu" value="16500" data-name="Core i5-12400F">
+              <span class="name">Core i5-12400F<span class="spec">6 ядер / 12 потоков, отличная частота на ядро</span></span>
+              <span class="price">16 500 ₽</span></label>
+            <label class="opt"><input type="radio" name="cpu" value="24000" data-name="Ryzen 5 7500F">
+              <span class="name">Ryzen 5 7500F<span class="spec">6 ядер, платформа AM5 с заделом на апгрейд</span></span>
+              <span class="price">24 000 ₽</span></label>
+            <label class="opt"><input type="radio" name="cpu" value="34000" data-name="Ryzen 7 7700X">
+              <span class="name">Ryzen 7 7700X<span class="spec">8 ядер / 16 потоков — игры, стримы и монтаж</span></span>
+              <span class="price">34 000 ₽</span></label>
+          </div>
+        </div>
+        <div class="cat reveal">
+          <h3>Видеокарта</h3>
+          <div class="opts" data-cat="gpu">
+            <label class="opt"><input type="radio" name="gpu" value="32000" data-name="GeForce RTX 4060" checked>
+              <span class="name">GeForce RTX 4060<span class="spec">1080p на высоких настройках, DLSS 3</span></span>
+              <span class="price">32 000 ₽</span></label>
+            <label class="opt"><input type="radio" name="gpu" value="46000" data-name="GeForce RTX 4060 Ti 16 ГБ">
+              <span class="name">GeForce RTX 4060 Ti 16 ГБ<span class="spec">1080p Ultra и комфортный 1440p</span></span>
+              <span class="price">46 000 ₽</span></label>
+            <label class="opt"><input type="radio" name="gpu" value="68000" data-name="GeForce RTX 4070">
+              <span class="name">GeForce RTX 4070<span class="spec">1440p на максималках, трассировка лучей</span></span>
+              <span class="price">68 000 ₽</span></label>
+            <label class="opt"><input type="radio" name="gpu" value="95000" data-name="GeForce RTX 4070 Super">
+              <span class="name">GeForce RTX 4070 Super<span class="spec">запас на будущее: 1440p Ultra и 4K в тяжёлых играх</span></span>
+              <span class="price">95 000 ₽</span></label>
+          </div>
+        </div>
+        <div class="cat reveal">
+          <h3>Оперативная память</h3>
+          <div class="opts" data-cat="ram">
+            <label class="opt"><input type="radio" name="ram" value="5500" data-name="16 ГБ DDR4 3600" checked>
+              <span class="name">16 ГБ DDR4 3600<span class="spec">2×8 ГБ, двухканальный режим</span></span>
+              <span class="price">5 500 ₽</span></label>
+            <label class="opt"><input type="radio" name="ram" value="9500" data-name="32 ГБ DDR4 3600">
+              <span class="name">32 ГБ DDR4 3600<span class="spec">2×16 ГБ — запас для тяжёлых игр и монтажа</span></span>
+              <span class="price">9 500 ₽</span></label>
+            <label class="opt"><input type="radio" name="ram" value="13000" data-name="32 ГБ DDR5 6000">
+              <span class="name">32 ГБ DDR5 6000<span class="spec">2×16 ГБ, для платформ AM5 и LGA1700</span></span>
+              <span class="price">13 000 ₽</span></label>
+          </div>
+        </div>
+        <div class="cat reveal">
+          <h3>Накопитель NVMe</h3>
+          <div class="opts" data-cat="ssd">
+            <label class="opt"><input type="radio" name="ssd" value="4500" data-name="SSD 512 ГБ NVMe" checked>
+              <span class="name">SSD 512 ГБ NVMe<span class="spec">до 3500 МБ/с — для системы и игр</span></span>
+              <span class="price">4 500 ₽</span></label>
+            <label class="opt"><input type="radio" name="ssd" value="7200" data-name="SSD 1 ТБ NVMe">
+              <span class="name">SSD 1 ТБ NVMe<span class="spec">оптимальный объём на несколько лет</span></span>
+              <span class="price">7 200 ₽</span></label>
+            <label class="opt"><input type="radio" name="ssd" value="11500" data-name="SSD 2 ТБ NVMe">
+              <span class="name">SSD 2 ТБ NVMe<span class="spec">простор для библиотеки игр и архива</span></span>
+              <span class="price">11 500 ₽</span></label>
+          </div>
+        </div>
+        <div class="cat reveal">
+          <h3>Блок питания, корпус и охлаждение</h3>
+          <div class="opts" data-cat="base">
+            <label class="opt"><input type="radio" name="base" value="18000" data-name="Базовый комплект 650 Вт" checked>
+              <span class="name">Базовый комплект<span class="spec">БП 650 Вт 80 Plus, корпус с сеткой, башенный кулер</span></span>
+              <span class="price">18 000 ₽</span></label>
+            <label class="opt"><input type="radio" name="base" value="26000" data-name="Комплект 750 Вт с RGB">
+              <span class="name">Комплект 750 Вт с RGB<span class="spec">БП 750 Вт Gold, корпус с RGB-вентиляторами, кулер башенного типа</span></span>
+              <span class="price">26 000 ₽</span></label>
+            <label class="opt"><input type="radio" name="base" value="36000" data-name="Продвинутый комплект 850 Вт">
+              <span class="name">Продвинутый комплект 850 Вт<span class="spec">БП 850 Вт Gold, корпус с сетчатыми панелями, СЖО 240 мм</span></span>
+              <span class="price">36 000 ₽</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="conf-total reveal" id="result-block">
+        <h3>Ваша сборка</h3>
+        <div class="sum-line"><span>Процессор</span><span id="t-cpu">Ryzen 5 5600</span></div>
+        <div class="sum-line"><span>Видеокарта</span><span id="t-gpu">GeForce RTX 4060</span></div>
+        <div class="sum-line"><span>Память</span><span id="t-ram">16 ГБ DDR4 3600</span></div>
+        <div class="sum-line"><span>Накопитель</span><span id="t-ssd">SSD 512 ГБ NVMe</span></div>
+        <div class="sum-line"><span>БП, корпус, охлаждение</span><span id="t-base">Базовый комплект 650 Вт</span></div>
+        <div class="sum-total"><span>Итого, ориентировочно</span><b id="t-sum">75 000 ₽</b></div>
+        <p class="note">Цены ориентир: итоговая смета зависит от магазина, наличия и требований сборки. Сборка и настройка обсуждаются отдельно.</p>
+        <a class="btn" href="#zayavka">Отправить конфигурацию</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="goroda">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Работаем в трёх городах</h2>
+      <p>Сборка под ключ и настройка на месте — или готовая машина с доставкой до двери.</p>
+    </div>
+    <div class="cities">
+      <div class="city reveal">
+        <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <path d="M22 6c7 0 13 5.5 13 12.5C35 28 22 38 22 38S9 28 9 18.5C9 11.5 15 6 22 6z" stroke="#a855f7" stroke-width="2.5"/>
+          <circle cx="22" cy="18" r="5" stroke="#c084fc" stroke-width="2.5"/>
+        </svg>
+        <h3>Москва</h3>
+        <p>Обсудим конфигурацию лично или по телефону, поможем с доставкой комплектующих и сборкой под ключ.</p>
+      </div>
+      <div class="city reveal">
+        <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <circle cx="22" cy="22" r="16" stroke="#a855f7" stroke-width="2.5"/>
+          <path d="M22 12v10l7 5" stroke="#c084fc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3>Липецк</h3>
+        <p>Подберём варианты сборки под ваш бюджет, согласуем состав по телефону и соберём систему в удобные сроки.</p>
+      </div>
+      <div class="city reveal">
+        <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <rect x="8" y="10" width="28" height="20" rx="4" stroke="#a855f7" stroke-width="2.5"/>
+          <path d="M8 18h28" stroke="#7c3aed" stroke-width="2.5"/>
+          <path d="M14 30v4M30 30v4M10 34h24" stroke="#c084fc" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <h3>Самара</h3>
+        <p>Тот же подход: индивидуальный подбор, аккуратная сборка, стресс-тесты и настройка Windows перед сдачей.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="zayavka">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Оставьте заявку</h2>
+      <p>Расскажите о задачах и бюджете — вернёмся с вариантами конфигурации.</p>
+    </div>
+    <form class="form-block reveal" id="lead-form" novalidate>
+      <div class="field">
+        <label for="f-name">Как вас зовут</label>
+        <input id="f-name" type="text" required placeholder="Имя">
+      </div>
+      <div class="field">
+        <label for="f-contact">Телефон или почта для связи</label>
+        <input id="f-contact" type="text" required placeholder="+7 900 000-00-00 или почта">
+      </div>
+      <div class="field">
+        <label for="f-city">Город</label>
+        <select id="f-city">
+          <option>Москва</option>
+          <option>Липецк</option>
+          <option>Самара</option>
+          <option>Другой город</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-note">Задачи и пожелания</label>
+        <textarea id="f-note" rows="4" placeholder="Например: игры в Full HD, бюджет 100 000 ₽, важен тихий корпус"></textarea>
+      </div>
+      <button class="btn" type="submit">Отправить заявку</button>
+      <p class="form-ok" id="form-ok">Заявка принята. Мы свяжемся с вами по указанным контактам и предложим варианты конфигурации.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="logo" style="font-size:18px">
+        <svg width="26" height="26" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+          <rect x="3" y="3" width="24" height="24" rx="5" stroke="#a855f7" stroke-width="2"/>
+          <rect x="9" y="9" width="12" height="12" rx="2" fill="#a855f7"/>
+        </svg>
+        NV<span>CO</span>
+      </div>
+      <p style="margin-top:10px">Сборка современных ПК на заказ.<br>Работаем по Москве, Липецку и Самаре.</p>
+    </div>
+    <div>
+      <p>Контакты: +79011865258 · govaska@yandex.ru</p>
+      <p>Часы работы: 8:00 - 20:00</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var fmt = function(n){ return n.toLocaleString('ru-RU') + ' ₽'; };
+
+  function recalc(){
+    var total = 0;
+    var cats = ['cpu','gpu','ram','ssd','base'];
+    cats.forEach(function(cat){
+      var el = document.querySelector('input[name="' + cat + '"]:checked');
+      if(!el) return;
+      total += parseInt(el.value, 10) || 0;
+      var out = document.getElementById('t-' + cat);
+      if(out) out.textContent = el.getAttribute('data-name');
+    });
+    document.getElementById('t-sum').textContent = fmt(total);
+  }
+
+  document.querySelectorAll('.conf input').forEach(function(inp){
+    inp.addEventListener('change', recalc);
+  });
+  recalc();
+
+  var form = document.getElementById('lead-form');
+  if(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var ok = document.getElementById('form-ok');
+      var name = document.getElementById('f-name');
+      var contact = document.getElementById('f-contact');
+      if(!name.value.trim() || !contact.value.trim()){
+        ok.textContent = 'Заполните имя и контакт — без них мы не сможем связаться.';
+        ok.style.color = '#fbbf24';
+        ok.style.borderColor = '#fbbf24';
+        ok.style.background = 'rgba(251,191,36,.08)';
+        ok.classList.add('show');
+        return;
+      }
+      ok.textContent = 'Заявка принята, ' + name.value.trim() + '. Мы свяжемся с вами по указанным контактам и предложим варианты конфигурации.';
+      ok.style.color = '';
+      ok.style.borderColor = '';
+      ok.style.background = '';
+      ok.classList.add('show');
+      form.reset();
+    });
+  }
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = document.querySelectorAll('.reveal');
+  if(reduce || !('IntersectionObserver' in window)){
+    items.forEach(function(el){ el.classList.add('vis'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('vis'); io.unobserve(en.target); }
+      });
+    }, {threshold:.15});
+    items.forEach(function(el){ io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
